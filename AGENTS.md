@@ -132,3 +132,22 @@ const pageInfo = await this.pageController.getPageInfo()
 - All code and comments must be in English.
 - Do not try to hide errors or risks. They are valuable feedbacks for developers and users. Make them visible and actionable.
 - Traceability and predictability is more important than success rate.
+
+## Cursor Cloud specific instructions
+
+### Services
+
+| Service | Command | Port | Notes |
+|---------|---------|------|-------|
+| Website (docs + demo) | `npm start` | 5173 | Vite dev server at `http://localhost:5173/page-agent/` |
+| IIFE demo server | `npm run dev:demo` | 5174 | Serves `page-agent.demo.js` for bookmarklet testing |
+
+No backend services, databases, or Docker containers are required. This is a purely client-side TypeScript project.
+
+### Development workflow
+
+- Run `npm run build:libs` after `npm install` to build internal packages (needed before `npm start` or `npm run dev:demo` will work correctly with cross-package imports).
+- Lint: `npm run lint` (ESLint with TypeScript strict rules). Pre-commit hooks run `lint-staged` (prettier + eslint on staged files) and `commitlint` on commit messages.
+- There is no automated test suite yet (`@TODO: test suite` per CONTRIBUTING.md). Verify changes by building (`npm run build`) and manual testing in the website demo.
+- The website dev server (`npm start`) hot-reloads changes within `packages/website/`. Changes to library packages (core, llms, page-controller, ui, page-agent) require a rebuild (`npm run build:libs`) to be reflected — Vite aliases handle dev-time resolution but the built artifacts are used at runtime for cross-package boundaries.
+- To test the Page Agent demo interactively, open `http://localhost:5173/page-agent/` and use the "Try It Now" input on the landing page. The demo uses a free testing LLM API by default (no API key needed).
